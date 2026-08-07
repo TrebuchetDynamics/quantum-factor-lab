@@ -8,14 +8,17 @@ The project is a polished conceptual MVP focused on helping learners understand 
 
 - React + TypeScript + Vite
 - Interactive Three.js visualization
-- Five guided learning phases:
+- Six guided learning phases:
   1. Select target `N = 15`
-  2. Choose base `a = 2`
-  3. Find modular period `r = 4`
-  4. Visualize QFT probability peaks
-  5. Recover factors: `15 = 3 × 5`
+  2. Place a four-qubit input register into superposition
+  3. Choose base `a = 2`
+  4. See the period-four modular sequence repeat across 16 states
+  5. Visualize QFT probability peaks at `0`, `4`, `8`, and `12`
+  6. Recover factors: `15 = 3 × 5`
 - Responsive desktop and mobile layout
 - Keyboard navigation and semantic controls
+- Gated period-prediction activity with immediate feedback
+- Five-question practice mode and local lesson completion
 - Reduced-motion support
 - Tested modular arithmetic and factor extraction
 
@@ -48,27 +51,35 @@ The production bundle is written to `dist/`.
 
 The lesson uses the standard small example `N = 15`.
 
-### 1. Choose a base
+### 1. Prepare the qubits
+
+Four input qubits encode the 16 basis states from `|0000⟩` through `|1111⟩`. Hadamard gates place this register into equal superposition while a second register stores `f(x) = 2ˣ mod 15`.
+
+### 2. Choose a base
 
 Choose `a = 2`. Because `gcd(2, 15) = 1`, the base is suitable for period finding.
 
-### 2. Find the modular period
+### 3. Find the modular period
 
 Calculate powers of `2` modulo `15`:
 
-| x | 2ˣ mod 15 |
-|---:|---:|
-| 0 | 1 |
-| 1 | 2 |
-| 2 | 4 |
-| 3 | 8 |
-| 4 | 1 |
+|   x | 2ˣ mod 15 |
+| --: | --------: |
+|   0 |         1 |
+|   1 |         2 |
+|   2 |         4 |
+|   3 |         8 |
+|   4 |         1 |
 
 The output returns to `1` after four steps, so the period is `r = 4`.
 
 In Shor’s algorithm, quantum superposition and the quantum Fourier transform are used to reveal this periodic structure efficiently. The current visualization teaches that concept; it does not execute a quantum circuit.
 
-### 3. Recover the factors
+### 4. Reveal the period with the QFT
+
+For the 16-state teaching register, a period of four produces ideal Fourier peaks at measured states `0`, `4`, `8`, and `12`. Their spacing exposes `r = 4`.
+
+### 5. Recover the factors
 
 Because `r` is even, calculate:
 
@@ -97,7 +108,7 @@ src/
 
 ## Current status
 
-- Tests: `1/1` passing
+- Tests: `2/2` passing
 - Production build: successful
 - Current production JavaScript bundle: approximately `732 KB` before gzip
 

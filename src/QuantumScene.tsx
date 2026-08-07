@@ -35,6 +35,29 @@ function addOrb(group: THREE.Group, position: THREE.Vector3, radius: number, col
   return orb
 }
 
+function addQubit(group: THREE.Group, position: THREE.Vector3) {
+  const qubit = new THREE.Group()
+  qubit.position.copy(position)
+
+  qubit.add(new THREE.Mesh(
+    new THREE.SphereGeometry(0.5, 20, 14),
+    new THREE.MeshBasicMaterial({ color: mint, wireframe: true, transparent: true, opacity: 0.3 }),
+  ))
+
+  const axes = new THREE.LineSegments(
+    new THREE.BufferGeometry().setFromPoints([
+      new THREE.Vector3(-0.68, 0, 0), new THREE.Vector3(0.68, 0, 0),
+      new THREE.Vector3(0, -0.68, 0), new THREE.Vector3(0, 0.68, 0),
+      new THREE.Vector3(0, 0, -0.68), new THREE.Vector3(0, 0, 0.68),
+    ]),
+    new THREE.LineBasicMaterial({ color: '#668c7c', transparent: true, opacity: 0.38 }),
+  )
+  qubit.add(axes)
+
+  qubit.add(new THREE.ArrowHelper(new THREE.Vector3(1, 0, 0), new THREE.Vector3(), 0.68, amber, 0.16, 0.09))
+  group.add(qubit)
+}
+
 function buildStep(group: THREE.Group, step: number) {
   if (step === 0) {
     const core = addOrb(group, new THREE.Vector3(), 1.1, mint)
@@ -48,6 +71,16 @@ function buildStep(group: THREE.Group, step: number) {
   }
 
   if (step === 1) {
+    [-2.1, -0.7, 0.7, 2.1].forEach((x) => addQubit(group, new THREE.Vector3(x, 0, 0)))
+    const registerLine = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-2.65, -0.95, 0), new THREE.Vector3(2.65, -0.95, 0)]),
+      new THREE.LineBasicMaterial({ color: mint, transparent: true, opacity: 0.25 }),
+    )
+    group.add(registerLine)
+    return
+  }
+
+  if (step === 2) {
     addOrb(group, new THREE.Vector3(-1.45, 0, 0), 0.72, blue)
     addOrb(group, new THREE.Vector3(1.45, 0, 0), 0.72, mint)
     const bridge = new THREE.Line(
@@ -58,7 +91,7 @@ function buildStep(group: THREE.Group, step: number) {
     return
   }
 
-  if (step === 2) {
+  if (step === 3) {
     const points: THREE.Vector3[] = []
     ;[1, 2, 4, 8].forEach((_, index) => {
       const angle = index * Math.PI * 0.5 - Math.PI * 0.25
@@ -74,7 +107,7 @@ function buildStep(group: THREE.Group, step: number) {
     return
   }
 
-  if (step === 3) {
+  if (step === 4) {
     const points: THREE.Vector3[] = []
     for (let i = 0; i < 128; i += 1) {
       const angle = (i / 128) * Math.PI * 2

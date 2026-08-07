@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { factorsFromPeriod, modularOrbit } from './shor.ts'
+import { factorsFromPeriod, idealQftPeaks, modularOrbit } from './shor.ts'
 
 test('the guided orbit factors 15', () => {
   assert.deepEqual(modularOrbit(2, 15), [
@@ -11,4 +11,8 @@ test('the guided orbit factors 15', () => {
     { x: 4, value: 1 },
   ])
   assert.deepEqual(factorsFromPeriod(2, 15, 4), [3, 5])
+})
+
+test('the ideal QFT spectrum exposes the period-four peaks', () => {
+  assert.deepEqual(idealQftPeaks(16, 4), [0, 4, 8, 12])
 })
